@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===================== SEO ===================== -->
+  <title>Dra. Beatriz Carvalho | Psicóloga Clínica em Campinas - SP</title>
+  <meta name="description" content="Psicoterapia acolhedora para ansiedade, autoestima e relacionamentos. Mais de 8 anos de experiência e 1.200+ atendimentos. Agende sua primeira sessão.">
+  <meta name="keywords" content="psicóloga Campinas, terapia para ansiedade, psicoterapia online, terapia cognitivo comportamental, psicóloga para mulheres, terapia relacionamentos">
+  <meta name="author" content="Dra. Beatriz Carvalho">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dra. Beatriz Carvalho | Psicóloga Clínica em Campinas - SP">
+  <meta property="og:description" content="Psicoterapia acolhedora para ansiedade, autoestima e relacionamentos. Agende sua primeira sessão.">
+  <meta property="og:image" content="assets/images/og-cover.jpg">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- ===================== Fontes ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ===================== Tailwind CSS ===================== -->
+
+  <link href="./output.css" rel="stylesheet">
+  <!-- ===================== AOS (animações discretas) ===================== -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS complementar: apenas o que o Tailwind não resolve —
+       scrollbar, divisor orgânico e ajustes finos de accordion.
+    ============================================================ */
+    html { scroll-behavior: smooth; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #F7F4EF; }
+    ::-webkit-scrollbar-thumb { background: #A8B9A5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7C8F79; }
+
+    #header.scrolled {
+      background: rgba(247, 244, 239, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(58, 58, 56, 0.06);
+    }
+
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-link { color: #3A3A38; }
+
+    /* Divisor orgânico — elemento de assinatura da página, usado
+       com moderação entre seções para reforçar a identidade "sálvia". */
+    .leaf-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #A8B9A5;
+    }
+    .leaf-divider::before,
+    .leaf-divider::after {
+      content: '';
+      height: 1px;
+      width: 48px;
+      background: #A8B9A5;
+      opacity: 0.4;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 260px;
+      padding-top: 0.75rem;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.3s ease; }
+
+    #whatsapp-float {
+      transition: transform 0.25s ease;
+    }
+    #whatsapp-float:hover { transform: scale(1.08); }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #5F7060;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-beige text-ink font-body antialiased">
+
+  <!-- ===================================================
+       HEADER
+       Fixo, mas com contraste suave — o tom aqui é acolhimento,
+       não urgência de venda agressiva.
+  ==================================================== -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+      <a href="#top" class="font-display font-600 text-lg text-ink">
+        Dra. Beatriz Carvalho
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm text-ink/80">
+        <li><a href="#sobre" class="hover:text-sageDeep transition-colors">Sobre</a></li>
+        <li><a href="#servicos" class="hover:text-sageDeep transition-colors">Serviços</a></li>
+        <li><a href="#processo" class="hover:text-sageDeep transition-colors">Processo</a></li>
+        <li><a href="#depoimentos" class="hover:text-sageDeep transition-colors">Depoimentos</a></li>
+        <li><a href="#faq" class="hover:text-sageDeep transition-colors">FAQ</a></li>
+      </ul>
+
+      <a href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20uma%20consulta"
+         target="_blank" rel="noopener"
+         class="hidden md:inline-flex bg-sageDeep hover:bg-sageDark text-ink text-sm font-medium px-6 py-2.5 rounded-full transition-colors">
+        Agendar Consulta
+      </a>
+
+      <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" class="md:hidden text-ink">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="md:hidden fixed inset-0 top-20 bg-beige/98 backdrop-blur-sm translate-x-full transition-transform duration-300 ease-in-out">
+      <ul class="flex flex-col items-center gap-8 pt-16 text-lg font-display">
+        <li><a href="#sobre" class="mobile-link">Sobre</a></li>
+        <li><a href="#servicos" class="mobile-link">Serviços</a></li>
+        <li><a href="#processo" class="mobile-link">Processo</a></li>
+        <li><a href="#depoimentos" class="mobile-link">Depoimentos</a></li>
+        <li><a href="#faq" class="mobile-link">FAQ</a></li>
+      </ul>
+      <div class="flex justify-center mt-10">
+        <a href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20uma%20consulta"
+           target="_blank" rel="noopener"
+           class="bg-sageDeep text-white text-sm font-medium px-6 py-3 rounded-full">
+          Agendar Consulta
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================
+         HERO
+         Primeiro contato emocional: valida a dor antes de vender
+         a solução. Foto humanizada + CTA suave + prova social leve.
+    ==================================================== -->
+    <section class="pt-36 pb-20 px-6 lg:px-10">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+        <div data-aos="fade-right">
+          <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wide uppercase text-sageDeep bg-sage/15 px-4 py-1.5 rounded-full mb-6">
+            Psicoterapia acolhedora e humanizada
+          </span>
+          <h1 class="font-display font-600 text-4xl sm:text-5xl leading-[1.15] text-ink">
+            Você não precisa enfrentar isso sozinha
+          </h1>
+          <p class="mt-6 text-gray leading-relaxed max-w-md">
+            Psicoterapia especializada em ansiedade, autoestima e relacionamentos,
+            para mulheres que querem se sentir mais leves, seguras e inteiras.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row gap-4">
+            <a href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20minha%20primeira%20sess%C3%A3o"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 bg-sageDeep hover:bg-sageDark text-ink font-medium px-7 py-3.5 rounded-full transition-all hover:scale-[1.02]">
+              Agendar Primeira Sessão
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 mt-8">
+            <div class="flex -space-x-3">
+              <span class="w-9 h-9 rounded-full bg-sage/40 border-2 border-beige"></span>
+              <span class="w-9 h-9 rounded-full bg-sage/60 border-2 border-beige"></span>
+              <span class="w-9 h-9 rounded-full bg-sage/80 border-2 border-beige"></span>
+            </div>
+            <p class="text-sm text-gray">Mais de <strong class="text-ink">1.200 atendimentos</strong> realizados</p>
+          </div>
+        </div>
+
+        <div class="relative" data-aos="fade-left">
+          <div class="aspect-4/5 w-full max-w-md mx-auto rounded-4xl bg-linear-to-br from-sage/30 to-beige border border-sage/20 flex items-center justify-center overflow-hidden">
+            <!-- Substituir por foto real da Dra. Beatriz em assets/images/ -->
+            <span class="font-display text-6xl text-sageDeep/50">BC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         BARRA DE CREDIBILIDADE
+         Números logo após o hero — sustenta o acolhimento com
+         seriedade, ainda no primeiro scroll.
+    ==================================================== -->
+    <section class="py-14 px-6 lg:px-10 border-y border-sage/15">
+      <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-aos="fade-up">
+        <div>
+          <p class="font-display font-600 text-3xl text-sageDeep">8+</p>
+          <p class="text-xs text-gray mt-1">Anos de experiência</p>
+        </div>
+        <div>
+          <p class="font-display font-600 text-3xl text-sageDeep">1.200+</p>
+          <p class="text-xs text-gray mt-1">Atendimentos realizados</p>
+        </div>
+        <div>
+          <p class="font-display font-600 text-3xl text-sageDeep">TCC</p>
+          <p class="text-xs text-gray mt-1">Abordagem clínica</p>
+        </div>
+        <div>
+          <p class="font-display font-600 text-3xl text-sageDeep">100%</p>
+          <p class="text-xs text-gray mt-1">Sigilo profissional</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SOBRE
+         Rosto e história antes do serviço — em saúde mental,
+         confiança na pessoa vem antes da confiança no serviço.
+    ==================================================== -->
+    <section id="sobre" class="py-24 px-6 lg:px-10">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+        <div class="order-2 md:order-1" data-aos="fade-right">
+          <div class="aspect-square rounded-4xl bg-sage/15 border border-sage/20 flex items-center justify-center">
+            <!-- Substituir por foto real -->
+            <span class="font-display text-5xl text-sageDeep/40">Dra. Beatriz</span>
+          </div>
+        </div>
+        <div class="order-1 md:order-2" data-aos="fade-left">
+          <span class="section-eyebrow text-sageDeep text-xs font-semibold tracking-wide uppercase">Sobre mim</span>
+          <h2 class="font-display font-600 text-3xl mt-3 text-ink">Cada história merece ser ouvida com cuidado</h2>
+          <p class="mt-5 text-gray leading-relaxed">
+            Sou psicóloga clínica há mais de 8 anos, com abordagem baseada na
+            Terapia Cognitivo-Comportamental. Já acompanhei mais de 1.200 pacientes
+            em processos de autoconhecimento, fortalecimento emocional e construção
+            de relacionamentos mais saudáveis.
+          </p>
+          <p class="mt-4 text-gray leading-relaxed">
+            Acredito em um atendimento verdadeiramente personalizado — sem fórmulas
+            prontas, com espaço para você ser ouvida por inteiro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="leaf-divider py-2">
+      <i data-lucide="leaf" class="w-4 h-4"></i>
+    </div>
+
+    <!-- ===================================================
+         SERVIÇOS
+         Só entra depois que o visitante já confia o suficiente
+         para avaliar "qual desses é pra mim".
+    ==================================================== -->
+    <section id="servicos" class="py-24 px-6 lg:px-10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-xl mx-auto" data-aos="fade-up">
+          <span class="text-sageDeep text-xs font-semibold tracking-wide uppercase">Serviços</span>
+          <h2 class="font-display font-600 text-3xl sm:text-4xl mt-3 text-ink">Um espaço de cuidado para cada momento</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="0">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="laptop" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Psicoterapia Online</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Atendimento por videochamada, com a mesma qualidade e sigilo do consultório.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Psicoterapia Presencial</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Sessões em consultório acolhedor em Campinas - SP.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="wind" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Atendimento para Ansiedade</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Ferramentas práticas para lidar com pensamentos acelerados e crises de ansiedade.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="0">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="cloud-rain" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Atendimento para Depressão</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Acompanhamento cuidadoso para recuperar sentido, energia e motivação.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Terapia para Relacionamentos</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Construção de vínculos mais saudáveis, com mais escuta e menos repetição de padrões.</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-sage/15 hover:border-sage/40 hover:-translate-y-1 transition-all" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-11 h-11 rounded-xl bg-sage/15 flex items-center justify-center text-sageDeep">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-600 text-lg mt-5">Desenvolvimento Pessoal</h3>
+            <p class="text-sm text-gray mt-2 leading-relaxed">Processo de autoconhecimento para fortalecer autoestima e clareza sobre si mesma.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         DIFERENCIAIS
+         Reforço silencioso de decisão antes do CTA de processo.
+    ==================================================== -->
+    <section class="py-24 px-6 lg:px-10 bg-sageDeep">
+      <div class="max-w-5xl mx-auto" data-aos="fade-up">
+        <div class="text-center max-w-lg mx-auto">
+          <span class="text-white/70 text-xs font-semibold tracking-wide uppercase">Por que escolher meu acompanhamento</span>
+          <h2 class="font-display font-600 text-3xl sm:text-4xl mt-3 text-ink">Cuidado que vê você por inteira</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6 mt-14 text-ink">
+          <div class="flex gap-4 bg-white/10 rounded-2xl p-6">
+            <i data-lucide="hand-heart" class="w-6 h-6 text-gray shrink-0 mt-1"></i>
+            <div>
+              <h3 class="font-display font-600 text-gray">Atendimento acolhedor</h3>
+              <p class="text-sm text-gray/75 mt-1.5 leading-relaxed">Um espaço humanizado, sem julgamentos, para você se sentir verdadeiramente ouvida.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white/10 rounded-2xl p-6">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-gray shrink-0 mt-1"></i>
+            <div>
+              <h3 class="font-display font-600 text-gray">8+ anos de experiência</h3>
+              <p class="text-sm text-gray/75 mt-1.5 leading-relaxed">Vivência clínica consolidada, com formação contínua em TCC.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white/10 rounded-2xl p-6">
+            <i data-lucide="user-check" class="w-6 h-6 text-gray shrink-0 mt-1"></i>
+            <div>
+              <h3 class="font-display font-600 text-gray">Atendimento personalizado</h3>
+              <p class="text-sm text-gray/75 mt-1.5 leading-relaxed">Cada processo terapêutico é único, sem fórmulas prontas.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white/10 rounded-2xl p-6">
+            <i data-lucide="shield-check" class="w-6 h-6 text-gray shrink-0 mt-1"></i>
+            <div>
+              <h3 class="font-display font-600 text-gray">1.200+ atendimentos</h3>
+              <p class="text-sm text-gray/75 mt-1.5 leading-relaxed">Experiência prática com diferentes histórias e contextos de vida.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PROCESSO
+         Reduz a incerteza de "o que acontece depois que eu clico".
+    ==================================================== -->
+    <section id="processo" class="py-24 px-6 lg:px-10">
+      <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+        <span class="text-sageDeep text-xs font-semibold tracking-wide uppercase">Como funciona</span>
+        <h2 class="font-display font-600 text-3xl sm:text-4xl mt-3 text-ink">Sua jornada de cuidado, passo a passo</h2>
+      </div>
+
+      <div class="max-w-4xl mx-auto grid sm:grid-cols-3 gap-8 mt-16">
+        <div class="text-center" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 text-sageDeep flex items-center justify-center font-display font-600">01</div>
+          <h3 class="font-display font-600 mt-5">Entre em contato</h3>
+          <p class="text-sm text-gray mt-2 leading-relaxed">Envie uma mensagem contando um pouco do que te trouxe até aqui.</p>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="150">
+          <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 text-sageDeep flex items-center justify-center font-display font-600">02</div>
+          <h3 class="font-display font-600 mt-5">Primeira sessão</h3>
+          <p class="text-sm text-gray mt-2 leading-relaxed">Nos conhecemos, conversamos sobre seus objetivos e como posso ajudar.</p>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 text-sageDeep flex items-center justify-center font-display font-600">03</div>
+          <h3 class="font-display font-600 mt-5">Acompanhamento contínuo</h3>
+          <p class="text-sm text-gray mt-2 leading-relaxed">Seguimos juntas, em um ritmo que respeita o seu processo.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-14" data-aos="fade-up">
+        <a href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20minha%20primeira%20sess%C3%A3o"
+           target="_blank" rel="noopener"
+           class="bg-sageDeep hover:bg-sageDark text-ink font-medium px-8 py-3.5 rounded-full transition-all hover:scale-[1.02]">
+          Agendar Primeira Sessão
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         DEPOIMENTOS
+         Prova social entra depois do processo — quem já entende
+         "como funciona" absorve melhor o relato de outra paciente.
+    ==================================================== -->
+    <section id="depoimentos" class="py-24 px-6 lg:px-10 bg-white">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-lg mx-auto" data-aos="fade-up">
+          <span class="text-sageDeep text-xs font-semibold tracking-wide uppercase">Depoimentos</span>
+          <h2 class="font-display font-600 text-3xl sm:text-4xl mt-3 text-ink">Histórias de transformação</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-14">
+          <blockquote class="bg-beige rounded-2xl p-7" data-aos="fade-up" data-aos-delay="0">
+            <i data-lucide="quote" class="w-6 h-6 text-sage"></i>
+            <p class="text-sm text-ink/80 mt-4 leading-relaxed">"Aprendi a entender meus pensamentos ao invés de reagir a eles. Hoje me sinto muito mais em controle."</p>
+            <p class="text-xs text-gray mt-4 font-medium">— Paciente A</p>
+          </blockquote>
+          <blockquote class="bg-beige rounded-2xl p-7" data-aos="fade-up" data-aos-delay="100">
+            <i data-lucide="quote" class="w-6 h-6 text-sage"></i>
+            <p class="text-sm text-ink/80 mt-4 leading-relaxed">"Pela primeira vez me senti realmente ouvida. Isso mudou minha forma de me relacionar comigo mesma."</p>
+            <p class="text-xs text-gray mt-4 font-medium">— Paciente B</p>
+          </blockquote>
+          <blockquote class="bg-beige rounded-2xl p-7" data-aos="fade-up" data-aos-delay="200">
+            <i data-lucide="quote" class="w-6 h-6 text-sage"></i>
+            <p class="text-sm text-ink/80 mt-4 leading-relaxed">"O acompanhamento me deu ferramentas práticas que uso até hoje nos momentos difíceis."</p>
+            <p class="text-xs text-gray mt-4 font-medium">— Paciente C</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         FAQ
+         Últimas objeções de baixo risco antes do fechamento.
+    ==================================================== -->
+    <section id="faq" class="py-24 px-6 lg:px-10">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center" data-aos="fade-up">
+          <span class="text-sageDeep text-xs font-semibold tracking-wide uppercase">Dúvidas frequentes</span>
+          <h2 class="font-display font-600 text-3xl sm:text-4xl mt-3 text-ink">Perguntas e respostas</h2>
+        </div>
+
+        <div class="mt-12 space-y-3">
+          <div class="faq-item bg-white rounded-xl border border-sage/15" data-aos="fade-up">
+            <button class="faq-question w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium">
+              <span>As sessões são sigilosas?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-sageDeep shrink-0"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-sm text-gray leading-relaxed pb-1">Sim. Todo o atendimento segue o código de ética profissional da psicologia, com sigilo total sobre o conteúdo das sessões.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-sage/15" data-aos="fade-up">
+            <button class="faq-question w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium">
+              <span>Atende online e presencial?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-sageDeep shrink-0"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-sm text-gray leading-relaxed pb-1">Sim, você escolhe o formato que for mais confortável — ambos com a mesma qualidade de atendimento.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-sage/15" data-aos="fade-up">
+            <button class="faq-question w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium">
+              <span>Quanto tempo dura um processo terapêutico?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-sageDeep shrink-0"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-sm text-gray leading-relaxed pb-1">Varia conforme cada pessoa e objetivo. Alguns processos duram meses, outros mais tempo — respeitamos o seu ritmo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-xl border border-sage/15" data-aos="fade-up">
+            <button class="faq-question w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium">
+              <span>Como agendo minha primeira sessão?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-sageDeep shrink-0"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="text-sm text-gray leading-relaxed pb-1">Basta clicar em qualquer botão "Agendar Consulta" da página — você será direcionada para o WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         CTA FINAL
+    ==================================================== -->
+    <section class="py-24 px-6 lg:px-10">
+      <div class="max-w-2xl mx-auto text-center bg-sageDeep rounded-4xl px-8 py-16" data-aos="fade-up">
+        <h2 class="font-display font-600 text-3xl sm:text-4xl text-inke">Dê o primeiro passo para o seu bem-estar</h2>
+        <p class="mt-4  text-gray">Estou aqui para te acompanhar nessa jornada, no seu tempo.</p>
+        <div class="mt-8">
+          <a href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20minha%20primeira%20sess%C3%A3o"
+             target="_blank" rel="noopener"
+             class="inline-flex bg-white hover:bg-beige text-sageDeep font-semibold px-8 py-4 rounded-full transition-all hover:scale-[1.02]">
+            Agendar Primeira Sessão
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================
+       FOOTER
+  ==================================================== -->
+  <footer class="border-t border-sage/15 py-12 px-6 lg:px-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8">
+      <div>
+        <p class="font-display font-600 text-lg text-ink">Dra. Beatriz Carvalho</p>
+        <p class="text-sm text-gray mt-1">Psicóloga Clínica — Campinas, SP</p>
+      </div>
+      <div class="flex gap-4">
+        <a href="https://instagram.com/drabeatriz.psi" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full border border-sage/25 flex items-center justify-center text-gray hover:text-sageDeep hover:border-sageDeep/50 transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="https://wa.me/5519000000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-sage/25 flex items-center justify-center text-gray hover:text-sageDeep hover:border-sageDeep/50 transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-10 pt-8 border-t border-sage/15 text-xs text-gray">
+      © 2026 Dra. Beatriz Carvalho — CRP (inserir número de registro). Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a id="whatsapp-float" href="https://wa.me/5519000000000?text=Ol%C3%A1%2C%20Dra.%20Beatriz%2C%20gostaria%20de%20agendar%20uma%20consulta"
+     target="_blank" rel="noopener" aria-label="Falar no WhatsApp"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-sageDeep text-gray flex items-center justify-center shadow-lg">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+
+  <!-- ===================== Scripts ===================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
